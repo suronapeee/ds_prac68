@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diabetes Prediction Form</title>
+</head>
+<body>
+    <h2>Diabetes Prediction</h2>
+
+    <!-- ✅ This form sends data to the /diabetes_prediction_form POST endpoint -->
+    <form action="http://127.0.0.1:8000/diabetes_prediction_form" method="post">
+
+        Pregnancies: <input type="number" name="Pregnancies" required><br><br>
+        Glucose: <input type="number" name="Glucose" required><br><br>
+        Blood Pressure: <input type="number" name="BloodPressure" required><br><br>
+        Skin Thickness: <input type="number" name="SkinThickness" required><br><br>
+        Insulin: <input type="number" name="Insulin" required><br><br>
+        BMI: <input type="text" name="BMI" required><br><br>
+        Diabetes Pedigree Function: <input type="text" name="DiabetesPedigreeFunction" required><br><br>
+        Age: <input type="number" name="Age" required><br><br>
+
+        <button type="submit">Predict</button>
+    </form>
+</body>
+</html>
