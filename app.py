@@ -1,9 +1,7 @@
-from fastapi import FastAPI, Form, Request        # ✅ added Form and Request for HTML form support
+from fastapi import FastAPI, Form       # ✅ added Form and Request for HTML form support
 from fastapi.responses import HTMLResponse         # ✅ added for returning HTML page
 from pydantic import BaseModel
 import pickle
-import json
-import uvicorn
 
 ## FastAPI object
 app = FastAPI()
@@ -20,13 +18,15 @@ class model_input(BaseModel):
     Age : int
 
 ## Load model
-diabetes_model = pickle.load(open('diabetes_model.sav', 'rb'))
+#diabetes_model = pickle.load(open('diabetes_model.sav', 'rb'))
+with open("diabetes_model.sav", "rb") as f:
+    diabetes_model = pickle.load(f)
 
 # ✅✅✅ ADDED: serve HTML form page at GET /
 @app.get("/", response_class=HTMLResponse)
 def form_page():
     # ✅ This loads and returns the HTML file so the user can submit data
-    with open("form.html", "r") as f:               # ✅ added: read HTML form file
+    with open("form.html", "r", encoding="utf-8") as f:               # ✅ added: read HTML form file
         return f.read()
 
 
@@ -86,7 +86,7 @@ def diabetes_prediction_form(
 <body>
     <h2>Prediction Result</h2>
     <p>{result}</p>
-    <a href="http://127.0.0.1:8000/">Back to Form</a>
+    <a href="/">Back to Form</a>
 </body>
 </html>
 """,
